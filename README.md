@@ -193,6 +193,9 @@ npm test
 
 ## Deployment on Vercel (API Function + Background Daemon)
 
+- **Live Production API URL:** https://background-job-processor.vercel.app
+- **Health Check:** https://background-job-processor.vercel.app/health
+
 Both the Express API (Vercel Function) and the BullMQ Worker (Vercel Daemon) deploy together from this single repository via `vercel.json`:
 
 ```json
