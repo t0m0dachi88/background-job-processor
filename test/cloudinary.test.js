@@ -124,7 +124,7 @@ describe('Cloudinary SDK & Vercel Deployment Configuration', () => {
     assert.equal(workerDaemon.root, '.');
     assert.equal(workerDaemon.entrypoint, 'Dockerfile.worker');
     assert.equal(workerDaemon.instances.iad1, 1);
-    assert.equal(workerDaemon.resources.memory, 1024);
+    assert.equal(workerDaemon.resources.requests.memory, '1Gi');
     assert.equal(workerDaemon.terminationGracePeriodSeconds, 60);
 
     await fs.access(path.join(PROJECT_ROOT, workerDaemon.entrypoint));

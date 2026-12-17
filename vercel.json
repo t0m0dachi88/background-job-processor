@@ -9,7 +9,9 @@
         "iad1": 1
       },
       "resources": {
-        "memory": 1024
+        "requests": {
+          "memory": "1Gi"
+        }
       },
       "terminationGracePeriodSeconds": 60
     }

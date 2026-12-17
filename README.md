@@ -204,7 +204,7 @@ Both the Express API (Vercel Function) and the BullMQ Worker (Vercel Daemon) dep
       "root": ".",
       "entrypoint": "Dockerfile.worker",
       "instances": { "iad1": 1 },
-      "resources": { "memory": 1024 },
+      "resources": { "requests": { "memory": "1Gi" } },
       "terminationGracePeriodSeconds": 60
     }
   }
@@ -213,7 +213,7 @@ Both the Express API (Vercel Function) and the BullMQ Worker (Vercel Daemon) dep
 
 ### Step-by-Step Deployment
 
-1. Push the repository to GitHub (verify `.env` is not committed).
+1. Push `background-import-service` as its **own repository** to GitHub (verify `.env` is not committed). *Note: Vercel Daemons (Public Beta) do not yet support projects whose Vercel Root Directory is a subfolder, so keep this project at the repo root.*
 2. In the [Vercel Dashboard](https://vercel.com/), import the repository (or run `vercel` from the project directory).
    - Vercel automatically detects Express via `vercel.json` (`"framework": "express"`) and `src/app.js` (`export default app`) without calling `app.listen()`.
    - Vercel builds `Dockerfile.worker` for `linux/amd64` and deploys 1 instance of `csv-import-worker` in `iad1` on **Production** deployments.
